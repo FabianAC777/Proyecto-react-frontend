@@ -68,6 +68,18 @@ export const AppProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : [];
   });
 
+  // Detectar credenciales Supabase: preferir variables de entorno Vite, si no usar meta tags
+  const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || (typeof document !== 'undefined' && document.querySelector('meta[name="supabase-url"]')?.content) || '';
+  const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || (typeof document !== 'undefined' && document.querySelector('meta[name="supabase-anon-key"]')?.content) || '';
+
+  // Exponer en window para integraciones opcionales (por ejemplo si se carga el cliente supabase en index.html)
+  try {
+    if (typeof window !== 'undefined') {
+      window.__SUPABASE_URL__ = SUPABASE_URL;
+      window.__SUPABASE_ANON_KEY__ = SUPABASE_ANON_KEY;
+    }
+  } catch (e) {}
+
   // Sincronizar productos con localStorage
   useEffect(() => {
     localStorage.setItem('react_crud_products', JSON.stringify(products));
