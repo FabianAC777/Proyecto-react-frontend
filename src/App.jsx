@@ -4,6 +4,7 @@ import Header from './components/Cabecera';
 import Store from './components/Datos';
 import AdminCrud from './components/AdminCrud';
 import CartDrawer from './components/Carrito';
+import LandingReact from './components/LandingReact';
 import { CheckCircle2, XCircle } from 'lucide-react';
 
 const MainApp = () => {
@@ -16,7 +17,13 @@ const MainApp = () => {
 
       {/* Área principal según la pestaña activa */}
       <main className="main-content">
-        {activeTab === 'store' ? <Store /> : <AdminCrud />}
+        {activeTab === 'landing' ? (
+          <LandingReact />
+        ) : activeTab === 'store' ? (
+          <Store />
+        ) : (
+          <AdminCrud />
+        )}
       </main>
 
       {/* Panel del carrito de compras */}

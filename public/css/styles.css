@@ -1,0 +1,136 @@
+/* Copiado desde el proyecto estático original: estilos de SoundLab */
+/* (Se ha colocado en public/css para que la landing se sirva estáticamente) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #00d4ff, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: #00d4ff;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+        gap: 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+.hero {
+    background: linear-gradient(135deg, rgba(15, 52, 96, 0.8) 0%, rgba(58, 21, 149, 0.8) 100%), 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2300d4ff;stop-opacity:0.1" /><stop offset="100%" style="stop-color:%237c3aed;stop-opacity:0.1" /></linearGradient></defs><rect width="1200" height="600" fill="url(%23grad)"/><circle cx="200" cy="150" r="80" fill="%2300d4ff" opacity="0.05"/><circle cx="1000" cy="450" r="120" fill="%237c3aed" opacity="0.05"/></svg>');
+    background-size: cover;
+    background-position: center;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #00d4ff, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+}
+
+.hero p { margin-bottom: 2rem; }
+
+.btn { padding: 0.8rem 2rem; border-radius: 50px; font-weight: 600; cursor: pointer; }
+.btn-primary { background: linear-gradient(135deg, #00d4ff, #7c3aed); color: white; }
+.btn-secondary { background: rgba(255,255,255,0.2); color: white; }
+
+/* Simplified: rest of styles kept minimal for the landing */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+.carousel-container { display:flex; align-items:center; gap:1rem; }
+.carousel-slide { display:none; }
+.carousel-slide.active { display:block; }
+.beats-list { display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:1rem; margin-top:2rem; }
+.beat-card { background:white; padding:1rem; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.06); }
+
+/* Footer */
+.footer { background:#111; color:#ddd; padding:3rem 0; }
+
+/* minimal responsive */
+@media (max-width: 768px) { .hero { height: 420px; } }

@@ -398,6 +398,49 @@
     flex: 1;
     gap: 0.75rem;
   }
+
+/* Styles for FormsMenu tabbed interface */
+.forms-menu {
+  margin: 2rem 0;
+}
+.forms-menu .forms-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.forms-menu .forms-tabs button {
+  background: var(--glass-bg, #fff);
+  border: 1px solid var(--border-light, #e6e6e6);
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.forms-menu .forms-tabs button.active {
+  background: linear-gradient(135deg, #00d4ff, #7c3aed);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.12);
+}
+.forms-panels {
+  background: var(--glass-bg, #fff);
+  border: 1px solid var(--border-light, #f0f0f0);
+  padding: 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+}
+.form-section { max-width: 680px; margin: 0 auto; }
+.form-section form { display: flex; flex-direction: column; gap: 0.75rem; }
+.form-section input, .form-section textarea { padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid #e6e6e6; }
+.error-msg { color: #ff4757; font-weight: 600; }
+.success-msg { color: #2ed573; font-weight: 600; }
+
+@media (max-width: 768px) {
+  .forms-menu .forms-tabs { gap: 0.4rem; }
+  .form-section { padding: 0 1rem; }
+  .forms-panels { padding: 0.75rem; }
+}
   
   .product-category {
     font-size: 0.75rem;

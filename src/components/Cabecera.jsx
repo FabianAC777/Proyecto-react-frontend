@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { AppContext } from '../context/AppContext';
-import { ShoppingBag, ShoppingCart, Settings, Store as StoreIcon } from 'lucide-react';
+import { ShoppingBag, ShoppingCart, Settings, Store as StoreIcon, Home } from 'lucide-react';
 
 const Header = () => {
   const { activeTab, setActiveTab, cartCount, setCartOpen } = useContext(AppContext);
@@ -16,6 +16,15 @@ const Header = () => {
 
         {/* navegador */}
         <nav className="nav-tabs">
+          <button
+            className={`tab-btn ${activeTab === 'landing' ? 'active' : ''}`}
+            onClick={() => setActiveTab('landing')}
+            id="tab-landing-btn"
+          >
+            <Home size={18} />
+            <span>Landing</span>
+          </button>
+
           <button
             className={`tab-btn ${activeTab === 'store' ? 'active' : ''}`}
             onClick={() => setActiveTab('store')}

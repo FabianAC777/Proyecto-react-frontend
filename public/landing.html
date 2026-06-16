@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundLab - Beat & Estudio de Producción</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- Security: basic Content Security Policy to restrict sources -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' https: 'unsafe-inline'; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; connect-src 'self' https:;">
+    <!-- Supabase: configure these values with your project -->
+    <meta name="supabase-url" content="REPLACE_WITH_SUPABASE_URL">
+    <meta name="supabase-anon-key" content="REPLACE_WITH_SUPABASE_ANON_KEY">
+    <!-- Supabase JS (UMD) via CDN for the landing page client integration -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">SoundLab</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <section class="comunidad" aria-labelledby="comunidad-heading">
+                <div class="container">
+                    <h2 id="comunidad-heading">Únete a la Comunidad</h2>
+                    <p>Regístrate, inicia sesión o contáctanos para empezar tu carrera musical</p>
+                </div>
+            </section>
+
+            <!-- Sección de Registro (separada) -->
+            <section id="registro" class="comunidad-section" aria-labelledby="registro-heading">
+                <div class="container">
+                    <h3 id="registro-heading">Registro de Nuevo Usuario</h3>
+                    <form id="formInscripcion" novalidate aria-describedby="reg-info">
+                        <p id="reg-info">Crea una cuenta para acceder a descargas y descuentos.</p>
+                        <input type="text" id="regNombre" name="regNombre" placeholder="Tu nombre" maxlength="80" autocomplete="name" required>
+                        <input type="email" id="regEmail" name="regEmail" placeholder="tu@email.com" maxlength="254" autocomplete="email" required>
+                        <input type="password" id="regPassword" name="regPassword" placeholder="Crea una contraseña" maxlength="128" autocomplete="new-password" required>
+                        <!-- Honeypot field: bots suelen completarlo -->
+                        <input type="text" name="website" id="hp_website" style="display:none" autocomplete="off" tabindex="-1">
+                        <div id="errorInscripcion" class="error-msg" aria-live="polite"></div>
+                        <div id="successInscripcion" class="success-msg" aria-live="polite"></div>
+                        <button type="submit" class="btn btn-primary">Inscribirse</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sección de Login (separada) -->
+            <section id="login" class="comunidad-section" aria-labelledby="login-heading">
+                <div class="container">
+                    <h3 id="login-heading">Acceso a Usuarios</h3>
+                    <form id="formLogin" novalidate aria-describedby="login-info">
+                        <p id="login-info">Inicia sesión con tu correo y contraseña.</p>
+                        <input type="email" id="logEmail" name="logEmail" placeholder="tu@email.com" maxlength="254" autocomplete="email" required>
+                        <input type="password" id="logPassword" name="logPassword" placeholder="Tu contraseña" maxlength="128" autocomplete="current-password" required>
+                        <input type="text" name="website" id="hp_website_login" style="display:none" autocomplete="off" tabindex="-1">
+                        <div id="errorLogin" class="error-msg" aria-live="polite"></div>
+                        <div id="successLogin" class="success-msg" aria-live="polite"></div>
+                        <button type="submit" class="btn btn-outline">Iniciar Sesión</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sección de Contacto (separada) -->
+            <section id="contacto" class="comunidad-section" aria-labelledby="contacto-heading">
+                <div class="container">
+                    <h3 id="contacto-heading">Contáctanos</h3>
+                    <form id="formContacto" novalidate aria-describedby="contacto-info">
+                        <p id="contacto-info">Envíanos un mensaje y te responderemos pronto.</p>
+                        <input type="text" id="contNombre" name="contNombre" placeholder="Tu nombre" maxlength="80" autocomplete="name" required>
+                        <input type="email" id="contEmail" name="contEmail" placeholder="tu@email.com" maxlength="254" autocomplete="email" required>
+                        <textarea id="contMensaje" name="contMensaje" rows="4" placeholder="¿En qué podemos ayudarte?" maxlength="1200" required></textarea>
+                        <input type="text" name="website" id="hp_website_contact" style="display:none" autocomplete="off" tabindex="-1">
+                        <div id="errorContacto" class="error-msg" aria-live="polite"></div>
+                        <div id="successContacto" class="success-msg" aria-live="polite"></div>
+                        <button type="submit" class="btn btn-secondary" style="background:#7c3aed; border:none;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </section>
+
+            <div class="beats-player-container">
+                <div class="player-current-beat">
+                    <div class="beat-image" style="background-image: url('https://loremflickr.com/200/200/vinyl,record/all'); background-size: cover; background-position: center;"></div>
+                    <div class="beat-info">
+                        <div class="beat-title" id="currentBeatTitle">Midnight Vibes</div>
+                        <div class="beat-artist">Producido por: SoundLab Studios</div>
+                        <span class="beat-genre">Trap/HipHop</span>
+                        <div class="waveform-container" id="waveform">
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                            <div class="wave-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="player-controls">
+                    <button class="play-button" id="playBtn">Play</button>
+                    <div class="license-options">
+                        <button class="license-btn" onclick="selectLicense('basic', 29)">Basic - $29</button>
+                        <button class="license-btn" onclick="selectLicense('premium', 99)">Premium - $99</button>
+                        <button class="license-btn" onclick="selectLicense('trackout', 199)">Trackout - $199</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="beats-list" id="beatsList">
+            </div>
+        </div>
+    </section>
+
+    <section class="servicios" id="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios Premium</h2>
+            <p>Todo lo que necesitas para llevar tu música al siguiente nivel</p>
+            
+            <div class="cards-grid">
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://loremflickr.com/400/250/microphone/all'); background-size: cover; background-position: center;"></div>
+                    <div class="service-content">
+                        <div class="card-icon"></div>
+                        <h3>Grabación Profesional</h3>
+                        <p>Cabinas acústicamente tratadas con equipamiento de última generación para capturar la mejor calidad de tu voz.</p>
+                        <button class="btn btn-outline">Reservar</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://loremflickr.com/400/250/sound,engineer/all'); background-size: cover; background-position: center;"></div>
+                    <div class="service-content">
+                        <div class="card-icon"></div>
+                        <h3>Mezcla & Masterización</h3>
+                        <p>Nuestros ingenieros expertos refinan cada detalle de tu producción para un sonido profesional y competitivo.</p>
+                        <button class="btn btn-outline">Reservar</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-image" style="background-image: url('https://loremflickr.com/400/250/synthesizer/all'); background-size: cover; background-position: center;"></div>
+                    <div class="service-content">
+                        <div class="card-icon"></div>
+                        <h3>Producción Musical</h3>
+                        <p>Crea beats originales y arreglos únicos junto a productores experimentados en múltiples géneros.</p>
+                        <button class="btn btn-outline">Reservar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="licencias" id="licencias">
+        <div class="container">
+            <h2>Planes de Licencia</h2>
+            <p>Elige el plan que mejor se adapte a tus necesidades</p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic</h3>
+                    <p class="price">$29<span>/beat</span></p>
+                    <ul class="features">
+                        <li>✓ Uso no exclusivo</li>
+                        <li>✓ Streaming ilimitado</li>
+                        <li>✓ 2,000 descargas/año</li>
+                        <li>✗ Sin crédito comercial</li>
+                        <li>✗ Sin stems individuales</li>
+                    </ul>
+                    <button class="btn btn-outline">Elegir Plan</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="badge">Más Popular</span>
+                    <h3>Premium</h3>
+                    <p class="price">$99<span>/beat</span></p>
+                    <ul class="features">
+                        <li>✓ Uso no exclusivo</li>
+                        <li>✓ Streaming ilimitado</li>
+                        <li>✓ Descargas ilimitadas</li>
+                        <li>✓ Crédito comercial visible</li>
+                        <li>✓ Soporte prioritario</li>
+                    </ul>
+                    <button class="btn btn-primary">Elegir Plan</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Trackout</h3>
+                    <p class="price">$199<span>/beat</span></p>
+                    <ul class="features">
+                        <li>✓ Acceso a stems individuales</li>
+                        <li>✓ Edición total permitida</li>
+                        <li>✓ Uso comercial</li>
+                        <li>✓ Remixeo permitido</li>
+                        <li>✓ Asesoría técnica</li>
+                    </ul>
+                    <button class="btn btn-outline">Elegir Plan</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Unlimited</h3>
+                    <p class="price">$399<span>/mes</span></p>
+                    <ul class="features">
+                        <li>✓ Beats ilimitados</li>
+                        <li>✓ Todos los stems</li>
+                        <li>✓ Edición y remixeo total</li>
+                        <li>✓ Asesoría profesional</li>
+                        <li>✓ Descuentos en servicios</li>
+                    </ul>
+                    <button class="btn btn-outline">Elegir Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonios">
+        <div class="container">
+            <h2>Lo que Dicen Nuestros Artistas</h2>
+            <p>Testimonios de productores y artistas que crecieron con SoundLab</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"SoundLab cambió mi carrera. Los beats son de calidad profesional y los precios son justos. Recomiendo ampliamente este servicio."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop'); background-size: cover; background-position: center;"></div>
+                        <div>
+                            <div class="testimonial-name">Juan Martínez</div>
+                            <div class="testimonial-role">Productor de Trap</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"El estudio de grabación es increíble. Los ingenieros saben exactamente qué hacer para sacar lo mejor de ti. 100% recomendado."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop'); background-size: cover; background-position: center;"></div>
+                        <div>
+                            <div class="testimonial-name">Karen López</div>
+                            <div class="testimonial-role">Artista RnB</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"He probado muchos servicios de beats, pero ninguno como SoundLab. La variedad, calidad y servicio al cliente son excepcionales."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop'); background-size: cover; background-position: center;"></div>
+                        <div>
+                            <div class="testimonial-name">Diego García</div>
+                            <div class="testimonial-role">Productor Hip-Hop</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comunidad" id="comunidad">
+        <div class="container">
+            <h2>Únete a la Comunidad</h2>
+            <p>Regístrate, inicia sesión o contáctanos para empezar tu carrera musical</p>
+            
+            <div class="forms-grid">
+                <div class="form-card">
+                    <h3>Registro de Nuevo Usuario</h3>
+                    <form id="formInscripcion" novalidate>
+                        <div class="form-group">
+                            <label for="regNombre">Nombre Completo</label>
+                            <input type="text" id="regNombre" placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="regEmail">Correo Electrónico</label>
+                            <input type="email" id="regEmail" placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="regPassword">Contraseña</label>
+                            <input type="password" id="regPassword" placeholder="Crea una contraseña">
+                        </div>
+                        <div id="errorInscripcion" class="error-msg"></div>
+                        <div id="successInscripcion" class="success-msg"></div>
+                        <button type="submit" class="btn btn-primary w-100">Inscribirse</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Acceso a Usuarios</h3>
+                    <form id="formLogin" novalidate>
+                        <div class="form-group">
+                            <label for="logEmail">Correo Electrónico</label>
+                            <input type="email" id="logEmail" placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="logPassword">Contraseña</label>
+                            <input type="password" id="logPassword" placeholder="Tu contraseña">
+                        </div>
+                        <div id="errorLogin" class="error-msg"></div>
+                        <div id="successLogin" class="success-msg"></div>
+                        <button type="submit" class="btn btn-outline w-100">Iniciar Sesión</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Contáctanos</h3>
+                    <form id="formContacto" novalidate>
+                        <div class="form-group">
+                            <label for="contNombre">Nombre</label>
+                            <input type="text" id="contNombre" placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label for="contEmail">Correo Electrónico</label>
+                            <input type="email" id="contEmail" placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contMensaje">Mensaje</label>
+                            <textarea id="contMensaje" rows="3" placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <div id="errorContacto" class="error-msg"></div>
+                        <div id="successContacto" class="success-msg"></div>
+                        <button type="submit" class="btn btn-secondary w-100" style="background:#7c3aed; border:none;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Preguntas Frecuentes</h2>
+            
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary>¿Cómo funcionan las regalías en SoundLab?</summary>
+                    <p>Las regalías varían según el plan de licencia. Con el plan Premium recibes crédito visible en plataformas digitales. El plan Unlimited incluye acceso a nuestro sistema de seguimiento de regalías en tiempo real para que monitorees tus ganancias automáticamente.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Qué son los Stems y cómo los recibo?</summary>
+                    <p>Los Stems son pistas individuales de un beat (batería, bajos, melodía, etc.). Con planes Trackout y Unlimited recibes un archivo ZIP descargable con todos los stems. Se entregan vía email o descarga directa en nuestra plataforma en menos de 24 horas.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Cuál es el proceso para reservar el estudio?</summary>
+                    <p>Accede a nuestro calendario en línea en la sección "Reservar Estudio", selecciona la fecha y hora deseada, confirma el tipo de servicio (grabación, mezcla, etc.) y realiza el pago. Recibirás confirmación con los detalles de acceso en tu email 24 horas antes.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Puedo usar los beats en YouTube, TikTok y Spotify?</summary>
+                    <p>Sí, absolutamente. Con cualquier plan de licencia puedes monetizar en plataformas digitales. Asegúrate de dar crédito según el plan contratado. Revisa nuestros términos específicos para cada plataforma en la sección de documentación.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Qué equipo usan en el estudio?</summary>
+                    <p>Contamos con equipamiento de última generación: micrófonos Neumann U87, interfaces RME, monitores Genelec, y una sala de control acústicamente tratada. Nuestros ingenieros están certificados y tienen años de experiencia en producción musical profesional.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>¿Hay opciones de pago flexible?</summary>
+                    <p>Sí. Ofrecemos planes de pago mensual, cuatrimestral y anual. Los planes anuales incluyen 20% de descuento. Además aceptamos todas las tarjetas de crédito, transferencias bancarias y billeteras digitales para tu comodidad.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>SoundLab</h4>
+                    <p>Producción musical profesional, beats exclusivos y servicios de estudio de clase mundial.</p>
+                    <div class="social-links">
+                        <a href="#instagram">Instagram</a>
+                        <a href="#twitter">Twitter</a>
+                        <a href="#youtube">YouTube</a>
+                        <a href="#tiktok">TikTok</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Email: <a href="mailto:info@soundlab.com">info@soundlab.com</a></p>
+                    <p>Teléfono: <a href="tel:+34123456789">+34 123 456 789</a></p>
+                    <p>Ubicación: Calle Principal 123, Madrid</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="#beats">Beats</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#licencias">Licencias</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 SoundLab. Todos los derechos reservados. | <a href="#">Política de Privacidad</a> | <a href="#">Términos de Servicio</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>

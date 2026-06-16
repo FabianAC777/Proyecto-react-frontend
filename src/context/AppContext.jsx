@@ -62,6 +62,11 @@ export const AppProvider = ({ children }) => {
   const [activeTab, setActiveTab] = useState('store'); // 'store' | 'admin'
   const [cartOpen, setCartOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
+  // Usuarios (registro/login) - almacenado en localStorage si no hay backend
+  const [users, setUsers] = useState(() => {
+    const saved = localStorage.getItem('react_users');
+    return saved ? JSON.parse(saved) : [];
+  });
 
   // Sincronizar productos con localStorage
   useEffect(() => {
@@ -72,6 +77,11 @@ export const AppProvider = ({ children }) => {
   useEffect(() => {
     localStorage.setItem('react_shopping_cart', JSON.stringify(cart));
   }, [cart]);
+
+  // persist users
+  useEffect(() => {
+    localStorage.setItem('react_users', JSON.stringify(users));
+  }, [users]);
 
   // Helper de notificaciones (toasts)
   const addToast = (message, type = 'success') => {
@@ -91,6 +101,73 @@ export const AppProvider = ({ children }) => {
     };
     setProducts((prev) => [productWithId, ...prev]);
     addToast(`Producto "${newProduct.name}" agregado con éxito`);
+  };
+
+  // Usuarios: addUser / loginUser
+  const addUser = (user) => {
+    // try Supabase client if available
+    try {
+      const url = document.querySelector('meta[name="supabase-url"]')?.content;
+      const key = document.querySelector('meta[name="supabase-anon-key"]')?.content;
+      if (url && key && window.supabase) {
+        // supabase handled in UI layer (forms) — return placeholder
+        return { ok: true };
+      }
+    } catch (e) {
+      // ignore
+    }
+
+    // local fallback: check duplicate email
+    const exists = users.find((u) => u.email === user.email);
+    if (exists) return { error: 'Email ya registrado' };
+    const u = { id: Date.now().toString(), name: user.name, email: user.email, password: user.password };
+    setUsers((prev) => [u, ...prev]);
+    addToast(`Usuario "${user.name}" registrado`);
+    return { ok: true };
+  };
+
+  const loginUser = ({ email, password }) => {
+    try {
+      const url = document.querySelector('meta[name="supabase-url"]')?.content;
+      const key = document.querySelector('meta[name="supabase-anon-key"]')?.content;
+      if (url && key && window.supabase) {
+        return { ok: true };
+      }
+    } catch (e) {}
+
+    const u = users.find((x) => x.email === email && x.password === password);
+    if (!u) return { error: 'Credenciales inválidas' };
+    addToast(`Bienvenido ${u.name}`);
+    return { ok: true };
+  };
+
+  // Contactos: try insert into Supabase 'contacts' table if available, else local
+  const addContact = async (record) => {
+    try {
+      const url = document.querySelector('meta[name="supabase-url"]')?.content;
+      const key = document.querySelector('meta[name="supabase-anon-key"]')?.content;
+      if (url && key && window.supabase) {
+        const sup = window.supabase.createClient ? window.supabase : window.supabaseJs;
+        if (sup) {
+          const { error } = await sup.from('contacts').insert([{ ...record, created_at: new Date().toISOString() }]);
+          if (error) return { error: error.message };
+          addToast('Mensaje enviado (Supabase)');
+          return { ok: true };
+        }
+      }
+    } catch (e) {
+      // fallback to local storage
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('react_contacts') || '[]');
+      const toSave = [{ id: Date.now().toString(), ...record, created_at: new Date().toISOString() }, ...saved];
+      localStorage.setItem('react_contacts', JSON.stringify(toSave));
+      addToast('Mensaje guardado localmente');
+      return { ok: true };
+    } catch (e) {
+      return { error: 'No se pudo guardar el mensaje' };
+    }
   };
 
   const updateProduct = (updatedProduct) => {
@@ -178,6 +255,7 @@ export const AppProvider = ({ children }) => {
     <AppContext.Provider
       value={{
         products,
+        users,
         cartItems,
         cartCount,
         cartTotal,
@@ -194,6 +272,7 @@ export const AppProvider = ({ children }) => {
         removeFromCart,
         updateCartQty,
         clearCart
+        ,addUser, loginUser, addContact
       }}
     >
       {children}
